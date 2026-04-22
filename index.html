@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Papaaa ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #ffe6e6, #fff);
+      font-family: Arial;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      color: #333;
+    }
+
+    #text {
+      font-size: 22px;
+      padding: 20px;
+      z-index: 2;
+    }
+
+    /* ❤️ Hearts */
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body onclick="nextText()">
+
+  <div id="text">
+    Hi Papaaa ❤️<br><small>(tap anywhere)</small>
+  </div>
+
+  <script>
+    const messages = [
+      "I just wanted to tell you something…",
+      "You are really special to me.",
+      "Having you in my life makes everything feel a little better, a little easier.",
+      "Even though we are far right now…",
+      "I still feel close to you in our talks, our memories, and the way you understand me.",
+      "You’re such a kind and genuine person.",
+      "And I’m really lucky to have you.",
+      "I hope this year brings you happiness, peace, and everything you’ve been wishing for.",
+      "No matter what… I’m always here for you.",
+      "Happy Birthday Papaaa 💫<br>Take care of yourself and keep smiling 😊"
+    ];
+
+    let index = 0;
+
+    function nextText() {
+      if (index < messages.length) {
+        document.getElementById("text").innerHTML = messages[index];
+        index++;
+      }
+    }
+
+    // ❤️ Create floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (15 + Math.random() * 20) + "px";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
